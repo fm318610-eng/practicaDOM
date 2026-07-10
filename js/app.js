@@ -13,5 +13,47 @@ function cambiarTexto(){
 
 const ocultarParrafo = ()=>{
     const parrafoOculto = document.getElementById('parrafo-oculto')
-    parrafoOculto.classList.add('d-none')
+    const botonOcultar = document.querySelectorAll('button')
+    console.log(botonOcultar)
+
+    if(botonOcultar[3].textContent === 'Ocultar'){
+        parrafoOculto.classList.add('d-none')
+        //parrafoOculto.className = 'd-none'
+        botonOcultar[3].textContent = 'Mostrar'
+        botonOcultar[3].classList.replace('btn-danger', 'btn-success')
+    }
+    else{
+        parrafoOculto.classList.remove('d-none')
+        botonOcultar[3].textContent = 'Ocultar'
+        botonOcultar[3].classList.replace('btn-success', 'btn-danger')
+    }
 }
+
+const eliminarParrafo = ()=>{
+    const parrafo = document.getElementById('parrafo-eliminar')
+    //eliminar un elemento del html
+    parrafo.remove()
+    botonEliminar.classList.add('disabled')
+}
+
+const crearTarea = (e)=>{
+    e.preventDefault()
+    //tomar el texto del input
+    const inputTarea = document.querySelector('#tarea').value
+    const ul = document.querySelector('#listaTareas');
+    //crear el li
+    const li = document.createElement('li'); //<li></li>
+    //estilizar el li
+    li.textContent = inputTarea;//<li>Hola</li>
+    li.classList.add('list-group-item')
+    ul.appendChild(li)
+    formularioTarea.reset()
+}
+
+const botonEliminar = document.querySelector('#btnEliminar')
+const formularioTarea = document.querySelector('#formTarea')
+
+botonEliminar.addEventListener('click', eliminarParrafo)
+formularioTarea.addEventListener('submit', crearTarea)
+//como llamar a una funcion si tiene uno o mas parametros
+//botonEliminar.addEventlistener('click'.()=>eliminarParrafo('Hola mundo'))
