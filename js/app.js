@@ -41,13 +41,21 @@ const crearTarea = (e)=>{
     //tomar el texto del input
     const inputTarea = document.querySelector('#tarea').value
     const ul = document.querySelector('#listaTareas');
+    const regExp = /[a-zA-Z0-g ]+$/
+    console.log(regExp.test(inputTarea))
+    if(!regExp.test(inputTarea)){
+        return alert('valor invalido')
+    }
     //crear el li
     const li = document.createElement('li'); //<li></li>
     //estilizar el li
     li.textContent = inputTarea;//<li>Hola</li>
-    li.classList.add('list-group-item')
-    ul.appendChild(li)
+    li.classList.add('list-group-item') //agregarle estilos y clases al li
+    ul.appendChild(li) //adicionar un elemento al final
     formularioTarea.reset()
+
+    /*opcion 2
+    ul.innertHTML += `<li class='list-group-item>${inputTarea}</li>'`*/
 }
 
 const botonEliminar = document.querySelector('#btnEliminar')
