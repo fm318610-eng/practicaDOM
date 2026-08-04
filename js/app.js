@@ -58,10 +58,59 @@ const crearTarea = (e)=>{
     ul.innertHTML += `<li class='list-group-item>${inputTarea}</li>'`*/
 }
 
+const mostrarAlert = ()=>{
+    const alert = document.querySelector('.alert')
+    window.setTimeout(()=>{
+        alert.classList.remove('d-none')
+    }, 3000)
+}
+
 const botonEliminar = document.querySelector('#btnEliminar')
 const formularioTarea = document.querySelector('#formTarea')
+const btnMostarAlert = document.querySelector('#btnMostrarAlert')
+const reloj = document.querySelector('#reloj')
+const btnDetenerReloj = document.querySelector('#btnDetenerReloj')
 
 botonEliminar.addEventListener('click', eliminarParrafo)
 formularioTarea.addEventListener('submit', crearTarea)
+btnMostarAlert.addEventListener('click', mostrarAlert)
+btnDetenerReloj.addEventListener('click', ()=>{
+    clearInterval(idInterval)
+})
 //como llamar a una funcion si tiene uno o mas parametros
 //botonEliminar.addEventlistener('click'.()=>eliminarParrafo('Hola mundo'))
+
+
+const idInterval = setInterval(()=>{
+    const hora = new Date()
+    const formato = Intl.DateTimeFormat('es-AR',{
+    hour:'2-digit',
+    minute:'2-digit',
+    second:'2-digit',
+    hour12: false
+})
+ reloj.textContent = (formato.format(hora))
+}, 1000)
+
+console.log(new Date().getMonth())
+
+const fecha = new Date()
+console.log(fecha)
+const opcionesFecha = {
+    weekday:'long',
+    year:'numeric',
+    month:'long',
+    day:'2-digit',
+}
+console.log(fecha.toLocaleDateString(undefined, opcionesFecha))
+
+
+
+console.log(new Date().getHours())
+console.log(new Date().getMinutes())
+console.log(new Date().getSeconds())
+
+//'long' (ej. "lunes"), 'short' (ej. "lun"), 'narrow' (ej. "L")
+//'numeric' (ej. "2023"), '2-digit' (ej. "23")
+//'numeric' (ej."1"), '2-digit' (ej. "01"), 'long' (ej. "enero"), 'short' (ej. "ene"), 'narrow' (ej. "E") 
+//'numeric' (ej. "3"), '2-digit' (ej. "03")
